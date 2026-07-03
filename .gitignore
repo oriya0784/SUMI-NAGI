@@ -1,0 +1,9 @@
+public-preview/
+.agents/
+.codex/
+.git.invalid-backup/
+.qa-*.png
+.server-*.log
+photo_review_*/
+tools/
+photo_light_color_review.py
