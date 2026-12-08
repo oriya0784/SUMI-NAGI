@@ -444,6 +444,66 @@
     window.requestAnimationFrame(() => document.body.classList.add("is-ready"));
   }
 
+  function initFeatureSelectors(root = document) {
+    const selectors = [
+      ...(root.matches?.("[data-feature-selector]") ? [root] : []),
+      ...root.querySelectorAll?.("[data-feature-selector]")
+    ];
+
+    selectors.forEach((selector) => {
+      if (selector.dataset.featureReady === "true") return;
+      selector.dataset.featureReady = "true";
+
+      const list = selector.querySelector(".feature-list");
+      const items = [...selector.querySelectorAll("[data-feature-item]")];
+      const panels = [...selector.querySelectorAll("[data-feature-panel]")];
+      if (!list || !items.length || !panels.length) return;
+
+      const moveCursorToItem = (item) => {
+        const listRect = list.getBoundingClientRect();
+        const itemRect = item.getBoundingClientRect();
+        selector.style.setProperty("--feature-dot-y", `${itemRect.top - listRect.top + itemRect.height / 2}px`);
+      };
+
+      const setActive = (item) => {
+        const target = item.dataset.featureTarget;
+        items.forEach((entry) => {
+          const isActive = entry === item;
+          entry.classList.toggle("is-active", isActive);
+          entry.setAttribute("aria-selected", String(isActive));
+        });
+        panels.forEach((panel) => panel.classList.toggle("is-active", panel.dataset.featurePanel === target));
+        moveCursorToItem(item);
+      };
+
+      const activeItem = items.find((item) => item.classList.contains("is-active")) || items[0];
+      window.requestAnimationFrame(() => setActive(activeItem));
+
+      list.addEventListener("pointermove", (event) => {
+        const target = event.target instanceof Element ? event.target.closest("[data-feature-item]") : null;
+        if (!target || !list.contains(target)) return;
+        const listRect = list.getBoundingClientRect();
+        setActive(target);
+        selector.style.setProperty("--feature-dot-y", `${event.clientY - listRect.top}px`);
+      });
+
+      list.addEventListener("pointerleave", () => {
+        const current = items.find((item) => item.classList.contains("is-active")) || items[0];
+        moveCursorToItem(current);
+      });
+
+      items.forEach((item) => {
+        item.addEventListener("focus", () => setActive(item));
+        item.addEventListener("mouseenter", () => setActive(item));
+      });
+
+      window.addEventListener("resize", () => {
+        const current = items.find((item) => item.classList.contains("is-active")) || items[0];
+        moveCursorToItem(current);
+      });
+    });
+  }
+
   function renderProductCard(product) {
     const name = localized(product, "name");
     const statusText = localized(product, "status");
@@ -463,9 +523,63 @@
     `;
   }
 
+  function renderCatalogFeature() {
+    const target = document.querySelector("#catalogFeature");
+    if (!target) return;
+
+    const featuredSlugs = ["iwa-button", "nuigari", "yomumyaku", "snow", "iwa"];
+    const featuredProducts = featuredSlugs.map((slug) => products.find((product) => product.slug === slug)).filter(Boolean);
+    if (!featuredProducts.length) return;
+
+    const items = featuredProducts
+      .map((product, index) => {
+        const name = localized(product, "name");
+        const type = localized(product, "type") || localized(categoryById.get(product.category) || {}, "title");
+        const targetId = `catalog-${product.slug}`;
+        return `
+          <a class="feature-item ${index === 0 ? "is-active" : ""}" href="works/${escapeHtml(product.slug)}.html" data-feature-item data-feature-target="${escapeHtml(targetId)}" role="option" aria-selected="${index === 0 ? "true" : "false"}">
+            <span class="feature-index">${String(index + 1).padStart(2, "0")}</span>
+            <strong>《${escapeHtml(name)}》</strong>
+            <em>${escapeHtml(type)}</em>
+            <span class="feature-plus" aria-hidden="true">+</span>
+          </a>
+        `;
+      })
+      .join("");
+
+    const panels = featuredProducts
+      .map((product, index) => {
+        const name = localized(product, "name");
+        const targetId = `catalog-${product.slug}`;
+        return `
+          <a class="feature-panel ${index === 0 ? "is-active" : ""}" href="works/${escapeHtml(product.slug)}.html" data-feature-panel="${escapeHtml(targetId)}">
+            <img src="assets/products/${escapeHtml(product.images[0])}" alt="${escapeHtml(name)}" />
+            <span>《${escapeHtml(name)}》</span>
+          </a>
+        `;
+      })
+      .join("");
+
+    target.innerHTML = `
+      <div class="feature-selector catalog-feature-selector" data-feature-selector>
+        <div class="feature-list" role="listbox" aria-label="Featured products">
+          <span class="feature-cursor" aria-hidden="true"></span>
+          ${items}
+        </div>
+        <div class="feature-preview" aria-live="polite">
+          ${panels}
+        </div>
+      </div>
+    `;
+
+    initFeatureSelectors(target);
+  }
+
   function renderProductsPage() {
     const target = document.querySelector("#productSections");
     if (!target) return;
+
+    renderCatalogFeature();
 
     target.innerHTML = categories
       .map((category) => {
@@ -489,6 +603,7 @@
       .join("");
 
     initCatalogTabs();
+    initFeatureSelectors(target);
   }
 
   function initCatalogTabs() {
@@ -632,6 +747,7 @@
   initHomePager();
   renderProductsPage();
   renderDetailPage();
+  initFeatureSelectors();
   initPageTransitions();
   initReveals();
   initPageReady();

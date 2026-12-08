@@ -9,7 +9,7 @@
       content="墨凪 Suminagi is a ceramic brand shaped by clay, fire, and time."
     />
     <link rel="icon" href="assets/suminagi-logo-reference.png" type="image/png" />
-    <link rel="stylesheet" href="styles.css?v=20260705-brand1" />
+    <link rel="stylesheet" href="styles.css?v=20260705-feature1" />
   </head>
   <body data-page="home">
     <header class="site-header">
@@ -75,10 +75,43 @@
             </p>
           </div>
 
-          <div class="product-entry-board" aria-label="產品入口摘要">
-            <a class="entry-main-card" href="products.html" aria-label="進入產品總覽">
-              <img src="assets/products/iwa-button-1.jpg" alt="" />
-            </a>
+          <div class="feature-selector product-entry-board" data-feature-selector aria-label="產品入口摘要">
+            <div class="feature-list" role="listbox" aria-label="產品分類">
+              <span class="feature-cursor" aria-hidden="true"></span>
+              <a class="feature-item is-active" href="products.html?category=wood-fired" data-feature-item data-feature-target="home-wood" role="option" aria-selected="true">
+                <span class="feature-index">01</span>
+                <strong data-i18n="catWood">柴燒</strong>
+                <em data-i18n="homeFeatureWood">已完成燒成，火痕與灰落形成唯一表情。</em>
+                <span class="feature-plus" aria-hidden="true">+</span>
+              </a>
+              <a class="feature-item" href="products.html?category=before-kiln" data-feature-item data-feature-target="home-before" role="option" aria-selected="false">
+                <span class="feature-index">02</span>
+                <strong data-i18n="catBefore">待入窯</strong>
+                <em data-i18n="homeFeatureBefore">保留器形、比例與手工修整的原始狀態。</em>
+                <span class="feature-plus" aria-hidden="true">+</span>
+              </a>
+              <a class="feature-item" href="products.html?category=glazed" data-feature-item data-feature-target="home-glazed" role="option" aria-selected="false">
+                <span class="feature-index">03</span>
+                <strong data-i18n="catGlazed">釉燒</strong>
+                <em data-i18n="homeFeatureGlazed">釉色與質地整理中，完成後陸續上架。</em>
+                <span class="feature-plus" aria-hidden="true">+</span>
+              </a>
+            </div>
+
+            <div class="feature-preview" aria-live="polite">
+              <a class="feature-panel is-active" href="products.html?category=wood-fired" data-feature-panel="home-wood">
+                <img src="assets/products/iwa-button-1.jpg" alt="" />
+                <span data-i18n="catWood">柴燒</span>
+              </a>
+              <a class="feature-panel" href="products.html?category=before-kiln" data-feature-panel="home-before">
+                <img src="assets/products/iwa-1.jpg" alt="" />
+                <span data-i18n="catBefore">待入窯</span>
+              </a>
+              <a class="feature-panel" href="products.html?category=glazed" data-feature-panel="home-glazed">
+                <img src="assets/products/snow-1.jpg" alt="" />
+                <span data-i18n="catGlazed">釉燒</span>
+              </a>
+            </div>
           </div>
         </div>
       </section>
@@ -91,34 +124,43 @@
             <p data-i18n="productsIntro">選擇燒成狀態，進入對應的產品總覽。</p>
           </div>
 
-          <div class="category-grid">
-            <a class="category-card dark" href="products.html?category=wood-fired">
-              <img src="assets/products/iwa-button-1.jpg" alt="" />
-              <strong>柴燒</strong>
-            </a>
-            <a class="category-card light" href="products.html?category=glazed">
-              <img src="assets/products/snow-1.jpg" alt="" />
-              <strong>釉燒</strong>
-            </a>
-            <a class="category-card pale" href="products.html?category=before-kiln">
-              <img src="assets/products/iwa-1.jpg" alt="" />
-              <strong>待入窯</strong>
-            </a>
-          </div>
+          <div class="feature-selector category-feature-board" data-feature-selector aria-label="產品分類入口">
+            <div class="feature-list" role="listbox" aria-label="產品分類">
+              <span class="feature-cursor" aria-hidden="true"></span>
+              <a class="feature-item is-active" href="products.html?category=wood-fired" data-feature-item data-feature-target="category-wood" role="option" aria-selected="true">
+                <span class="feature-index">01</span>
+                <strong data-i18n="catWood">柴燒</strong>
+                <em data-i18n="homeFeatureWood">已完成燒成，火痕與灰落形成唯一表情。</em>
+                <span class="feature-plus" aria-hidden="true">+</span>
+              </a>
+              <a class="feature-item" href="products.html?category=glazed" data-feature-item data-feature-target="category-glazed" role="option" aria-selected="false">
+                <span class="feature-index">02</span>
+                <strong data-i18n="catGlazed">釉燒</strong>
+                <em data-i18n="homeFeatureGlazed">釉色與質地整理中，完成後陸續上架。</em>
+                <span class="feature-plus" aria-hidden="true">+</span>
+              </a>
+              <a class="feature-item" href="products.html?category=before-kiln" data-feature-item data-feature-target="category-before" role="option" aria-selected="false">
+                <span class="feature-index">03</span>
+                <strong data-i18n="catBefore">待入窯</strong>
+                <em data-i18n="homeFeatureBefore">保留器形、比例與手工修整的原始狀態。</em>
+                <span class="feature-plus" aria-hidden="true">+</span>
+              </a>
+            </div>
 
-          <div class="category-notes">
-            <a class="category-note" href="products.html?category=wood-fired">
-              <span data-i18n="catWood">柴燒</span>
-              <p data-i18n="homeFeatureWood">已完成燒成，火痕與灰落形成唯一表情。</p>
-            </a>
-            <a class="category-note" href="products.html?category=glazed">
-              <span data-i18n="catGlazed">釉燒</span>
-              <p data-i18n="homeFeatureGlazed">釉色與質地整理中，完成後陸續上架。</p>
-            </a>
-            <a class="category-note" href="products.html?category=before-kiln">
-              <span data-i18n="catBefore">待入窯</span>
-              <p data-i18n="homeFeatureBefore">保留器形、比例與手工修整的原始狀態。</p>
-            </a>
+            <div class="feature-preview" aria-live="polite">
+              <a class="feature-panel is-active" href="products.html?category=wood-fired" data-feature-panel="category-wood">
+                <img src="assets/products/iwa-button-1.jpg" alt="" />
+                <span data-i18n="catWood">柴燒</span>
+              </a>
+              <a class="feature-panel" href="products.html?category=glazed" data-feature-panel="category-glazed">
+                <img src="assets/products/snow-1.jpg" alt="" />
+                <span data-i18n="catGlazed">釉燒</span>
+              </a>
+              <a class="feature-panel" href="products.html?category=before-kiln" data-feature-panel="category-before">
+                <img src="assets/products/iwa-1.jpg" alt="" />
+                <span data-i18n="catBefore">待入窯</span>
+              </a>
+            </div>
           </div>
         </div>
       </section>
